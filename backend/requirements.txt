@@ -1,0 +1,8 @@
+Flask==3.0.3
+flask-cors==4.0.1
+spacy==3.7.4
+benepar==0.2.0
+torch>=2.2.0
+psycopg2-binary==2.9.9
+SQLAlchemy>=2.0.30,<2.1
+python-dotenv==1.0.1
