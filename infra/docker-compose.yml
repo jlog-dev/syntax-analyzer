@@ -1,0 +1,28 @@
+services:
+  api:
+    build: ../backend
+    ports:
+      - "5001:5001"
+    environment:
+      - SPACY_MODEL=en_core_web_sm
+    restart: unless-stopped
+  web:
+    build: ../frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+    environment:
+      - VITE_API_BASE=http://localhost:5001
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: syntax
+      POSTGRES_PASSWORD: syntaxpwd
+      POSTGRES_DB: syntaxdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+volumes:
+  db_data: {}
